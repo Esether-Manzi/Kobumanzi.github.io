@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kobumanzi Esether portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a computer science graduate and software developer, built to show recruiters selected projects, skills with the projects that used them, work history, education and contact details. Deep blue and ice blue, with a portrait in the header, large bold headings and generated line artwork for each project. Similar to a personal homepage, CV site or resume landing page.">
+<meta name="claude:search" content="A one-page personal portfolio website for a computer science graduate and software developer, built to show recruiters selected software and data analysis projects, skills with the projects that used them, work history, education and contact details. Deep blue and ice blue, with a portrait in the header, large bold headings and generated line artwork for each project. Similar to a personal homepage, CV site or resume landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -68,6 +68,7 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .proj:nth-child(even) .art{order:2}
 .art{aspect-ratio:4/3;background:var(--panel);border-radius:6px;overflow:hidden}
 .art svg{width:100%;height:100%;display:block}
+.art img{width:100%;height:100%;object-fit:contain;background:#fff;display:block;padding:12px;border:1px solid var(--line);border-radius:6px}
 .proj .kind{font-size:14px;color:var(--mute);font-weight:500}
 .proj h3{font-size:clamp(26px,3vw,34px);margin:6px 0 14px}
 .proj dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 16px;margin:18px 0 0}
@@ -135,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <div class="avail"><i></i>Open to software developer and IT officer roles</div>
+    <div class="avail"><i></i>Open to software developer, IT officer and data analyst roles</div>
     <h1>Kobumanzi Esether</h1>
     <p class="role">Full-stack developer and IT support specialist</p>
     <p class="bio">Computer Science graduate and technology professional focused on designing, developing and deploying reliable, user-centred software systems. Experienced in building full-stack applications with Python, Django, PHP and Laravel, backed by MySQL and PostgreSQL, and deployed on Ubuntu servers. I bring a versatile understanding of technology, spanning software engineering, database management, server administration and IT operations. Passionate about building practical digital solutions that solve real-world problems and create meaningful impact, from supporting Uganda's agricultural sector to enhancing safari and travel experiences.</p>
@@ -164,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="sec-head"><h2>Selected work</h2><p>Four projects, each with the problem, what I built and what it does. All code is on GitHub.</p></div>
+  <div class="sec-head"><h2>Selected work</h2><p>Five projects, each with the problem, what I built and what it found or does. All code is on GitHub.</p></div>
   <div class="projects" id="projects"></div>
   <div class="more" id="more"></div>
 </div></section>
@@ -221,6 +222,11 @@ const projects=[
   built:'A Django web app. Farmers log farms and soil tests and get the top 5 crops with a confidence score and a "why this crop" breakdown. It also plans 4-season rotations, has growing guides for 38 crops and an AI farming assistant built on Gemini. I built the system, designed the MySQL database and deployed it on an Ubuntu Server 24 web server.',
   result:'I compared 8 models. The deployed Gaussian Naive Bayes model reaches 97.5% test accuracy (96.7% in 10-fold cross-validation) on 3,800 records.',
   tags:['Python','Django','MySQL','scikit-learn','Bootstrap','Ubuntu Server'],code:gh+'crop_recommendation_system'},
+ {kind:'Data analysis · Python',name:'What does Uganda grow, and how is it growing?',img:'assets/img/uganda-crops-land-vs-yield.png',alt:'Bar chart: change in land harvested and in yield per hectare for ten Ugandan crops, 2009 to 2011 versus 2021 to 2023',
+  problem:'National crop statistics are easy to quote and easy to misread. I wanted to know what Uganda really grows, how that has changed, and whether the figures can be trusted.',
+  built:'A Jupyter notebook that cleans and analyses FAOSTAT data on 20 crops in Uganda and seven neighbours, from 1990 to 2023. It checks every figure\'s source flag and detects years where many crops jump at once, which revealed a data-collection break in 2008.',
+  result:'Since 2009, maize land nearly doubled (+98%) while yield per hectare fell 8%: growth came from more land, not better farming. Uganda\'s maize yield is second of eight countries in the region.',
+  tags:['Python','pandas','matplotlib','Jupyter','Data cleaning'],code:gh+'uganda-crop-production-analysis'},
  {kind:'Internship · Henjo African Safaris',name:'Henjo African Safaris website rebuild',art:'hills',
   problem:"A Ugandan safari operator's advertising site needed a redesign and a modern, manageable rebuild.",
   built:'A two-app system: a Laravel 13 REST API with a Filament admin panel for safaris, destinations, bookings, blog and site content, and a Next.js 16 public site that reads from the API.',
@@ -248,7 +254,7 @@ const skills=[
  {g:'Web development',t:['Python','Django','PHP','Laravel','Next.js','Bootstrap','HTML & CSS','REST APIs'],u:'Used in CropAI, the Henjo Safaris rebuild and the resource scheduler.'},
  {g:'Databases',t:['MySQL','PostgreSQL','Database design','Data warehousing','Metabase'],u:'Used in CropAI, the PostgreSQL job queue and the data warehouse. A in Database Management Systems and Data Warehousing.'},
  {g:'Systems, networking & IT support',t:['Ubuntu Server','Windows support','Basic network configuration','Troubleshooting','Deployment'],u:'IT internships at MakeBit Electronics and UAHEB. Deployed CropAI on Ubuntu Server 24.'},
- {g:'Data, ML & mobile',t:['scikit-learn','pandas','Excel','Data entry & management','React Native','TypeScript','Kotlin'],u:'Used in the CropAI model, three years of data work at UAHEB, and the Nourish and activity planner apps.'}
+ {g:'Data, ML & mobile',t:['pandas','matplotlib','Jupyter','scikit-learn','Excel','Data entry & management','React Native','TypeScript','Kotlin'],u:'Used in the Uganda crop production analysis, the CropAI model, three years of data work at UAHEB, and the Nourish and activity planner apps.'}
 ];
 
 const jobs=[
@@ -270,7 +276,7 @@ function art(type,i){
 
 document.getElementById('projects').innerHTML=projects.map((p,i)=>`
  <article class="proj">
-  <div class="art">${art(p.art,i)}</div>
+  <div class="art">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:art(p.art,i)}</div>
   <div>
    <div class="kind">${esc(p.kind)}</div>
    <h3>${esc(p.name)}</h3>

@@ -165,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="sec-head"><h2>Selected work</h2><p>Five projects, each with the problem, what I built and what it found or does. All code is on GitHub.</p></div>
+  <div class="sec-head"><h2>Selected work</h2><p>Six projects, each with the problem, what I built and what it found or does. All code is on GitHub.</p></div>
   <div class="projects" id="projects"></div>
   <div class="more" id="more"></div>
 </div></section>
@@ -227,6 +227,11 @@ const projects=[
   built:'A Jupyter notebook that cleans and analyses FAOSTAT data on 20 crops in Uganda and seven neighbours, from 1990 to 2023. It checks every figure\'s source flag and detects years where many crops jump at once, which revealed a data-collection break in 2008.',
   result:'Since 2009, maize land nearly doubled (+98%) while yield per hectare fell 8%: growth came from more land, not better farming. Uganda\'s maize yield is second of eight countries in the region.',
   tags:['Python','pandas','matplotlib','Jupyter','Data cleaning'],code:gh+'uganda-crop-production-analysis'},
+ {kind:'Data analysis · Excel',name:"Uganda's agricultural exports dashboard",img:'assets/img/uganda-exports-dashboard.png',alt:'Excel dashboard with a year selector, headline export figures, a top 10 products table and charts of Uganda agricultural exports',
+  problem:'Coffee dominates Uganda\'s farm exports, but how much, and what else is growing? I wanted one page that answers that for any year.',
+  built:'An interactive Excel dashboard on FAOSTAT trade data for 2005 to 2024. Pick a year and the headline figures, top 10 table and chart update. It uses 960 formulas (SUMIFS, INDEX/MATCH, LARGE), Excel tables, a drop-down and linked charts, with nothing typed in by hand.',
+  result:'Farm exports grew more than seven times to US$3.1 billion in 2024. Coffee earns about half of that, and cocoa more than doubled in a year to become the second-largest export.',
+  tags:['Excel','SUMIFS','INDEX/MATCH','Data validation','Charts'],code:gh+'uganda-agricultural-exports-dashboard',codeLabel:'Workbook and data'},
  {kind:'Internship · Henjo African Safaris',name:'Henjo African Safaris website rebuild',art:'hills',
   problem:"A Ugandan safari operator's advertising site needed a redesign and a modern, manageable rebuild.",
   built:'A two-app system: a Laravel 13 REST API with a Filament admin panel for safaris, destinations, bookings, blog and site content, and a Next.js 16 public site that reads from the API.',
@@ -254,7 +259,7 @@ const skills=[
  {g:'Web development',t:['Python','Django','PHP','Laravel','Next.js','Bootstrap','HTML & CSS','REST APIs'],u:'Used in CropAI, the Henjo Safaris rebuild and the resource scheduler.'},
  {g:'Databases',t:['MySQL','PostgreSQL','Database design','Data warehousing','Metabase'],u:'Used in CropAI, the PostgreSQL job queue and the data warehouse. A in Database Management Systems and Data Warehousing.'},
  {g:'Systems, networking & IT support',t:['Ubuntu Server','Windows support','Basic network configuration','Troubleshooting','Deployment'],u:'IT internships at MakeBit Electronics and UAHEB. Deployed CropAI on Ubuntu Server 24.'},
- {g:'Data, ML & mobile',t:['pandas','matplotlib','Jupyter','scikit-learn','Excel','Data entry & management','React Native','TypeScript','Kotlin'],u:'Used in the Uganda crop production analysis, the CropAI model, three years of data work at UAHEB, and the Nourish and activity planner apps.'}
+ {g:'Data, ML & mobile',t:['pandas','matplotlib','Jupyter','scikit-learn','Excel (SUMIFS, INDEX/MATCH, charts)','Data entry & management','React Native','TypeScript','Kotlin'],u:'Used in the Uganda crop production analysis, the agricultural exports dashboard, the CropAI model, three years of data work at UAHEB, and the Nourish and activity planner apps.'}
 ];
 
 const jobs=[
@@ -282,7 +287,7 @@ document.getElementById('projects').innerHTML=projects.map((p,i)=>`
    <h3>${esc(p.name)}</h3>
    <dl><dt>Problem</dt><dd>${esc(p.problem)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>Result</dt><dd>${esc(p.result)}</dd></dl>
    <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-   <div class="links2">${p.code?`<a href="${esc(p.code)}">Source code ↗</a>`:''}${p.video?`<a href="${esc(p.video)}">Demo video ↗</a>`:''}</div>
+   <div class="links2">${p.code?`<a href="${esc(p.code)}">${esc(p.codeLabel||'Source code')} ↗</a>`:''}${p.video?`<a href="${esc(p.video)}">Demo video ↗</a>`:''}</div>
   </div>
  </article>`).join('');
 

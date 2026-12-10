@@ -1,114 +1,301 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Esether - portfolio</title>
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobumanzi Esether portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a computer science graduate and software developer, built to show recruiters selected projects, skills with the projects that used them, work history, education and contact details. Deep blue and ice blue, with a portrait in the header, large bold headings and generated line artwork for each project. Similar to a personal homepage, CV site or resume landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a confident personal site, clear enough for a recruiter's 30-second scan
+   IDEA a printed project index in Esether's own 2023 colours: each piece of work gets a plate with its specs beside it
+   PICTURE her portrait on the deep-blue hero, then one generated line artwork per project
+   COLOUR deep blue #164863 field, ice blue #ddf2fd ink on it, steel #427d9d and mist #9bbec8 accents; night is the same blues, darker
+   TYPE Albert Sans throughout, 800 for display, 400 for text
+   LAYOUT laptop: blue hero with name, bio and facts left, portrait right; phone: name, portrait, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1c27);--ink:light-dark(#0f2a3b,#e4f2fb);--mute:light-dark(#4a6273,#9db7c6);--line:light-dark(#d6e4ed,#1f394a);--mint:light-dark(#164863,#0f3449);--mintink:#ddf2fd;--panel:light-dark(#eef7fd,#11293a);--acc:light-dark(#164863,#9bbec8);--hi:light-dark(#9bbec8,#427d9d);--steel:#427d9d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Albert Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,80px);font-weight:700}
+h2{font-size:clamp(32px,4vw,46px);font-weight:700}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--mint) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--mintink) 12%,transparent)}
+nav{padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px 0}
+nav .logo{font:800 22px "Albert Sans",sans-serif;text-decoration:none;margin-right:auto;color:var(--mintink)}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mintink);padding:6px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--mint);color:var(--mintink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.role{font:500 clamp(20px,2.4vw,26px)/1.3 "Albert Sans",sans-serif;margin-top:18px}
+.bio{font-size:17px;max-width:34em;margin-top:18px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin-bottom:22px}
+.avail i{width:10px;height:10px;border-radius:50%;background:#9bbec8;box-shadow:0 0 0 4px color-mix(in srgb,#9bbec8 30%,transparent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px "Albert Sans",sans-serif;text-decoration:none;border:2px solid var(--mintink);cursor:pointer;background:transparent;color:var(--mintink)}
+.btn.solid{background:var(--mintink);color:#164863}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;border-top:2px solid var(--mintink);padding-top:18px}
+.facts b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Albert Sans",sans-serif}
+.facts span{font-size:14px}
+.photo{margin:0;position:relative;justify-self:center;width:min(100%,440px)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:18px 18px 0 var(--steel)}
+.photo figcaption{margin-top:30px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.photo figcaption a{color:var(--mintink);font-weight:600;text-underline-offset:4px}
+.bring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bring div{border-top:3px solid var(--acc);padding-top:14px}
+.bring h3{font-size:19px;margin-bottom:8px}
+.bring p{color:var(--mute);font-size:15px}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sample{font-size:13px;margin-top:20px;opacity:.8}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.sec-head p{color:var(--mute);max-width:30em}
+.projects{display:grid;gap:56px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.proj:nth-child(even) .art{order:2}
+.art{aspect-ratio:4/3;background:var(--panel);border-radius:6px;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.proj .kind{font-size:14px;color:var(--mute);font-weight:500}
+.proj h3{font-size:clamp(26px,3vw,34px);margin:6px 0 14px}
+.proj dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 16px;margin:18px 0 0}
+.proj dt{font-weight:600;font-size:15px}
+.proj dd{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:13px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.links2{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap}
+.links2 a{font-weight:600;text-underline-offset:4px}
+.skills{background:var(--panel)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.sgroup h3{margin-bottom:14px}
+.srow{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.srow .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.srow small{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.sgroup{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px}
+.sgroup .tags{margin-top:0}
+.sgroup p{font-size:14px;color:var(--mute);margin-top:14px}
+.also{margin-top:36px;color:var(--mute)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:56px}
+.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:18px}
+.more a:hover{border-color:var(--ink)}
+.more b{display:block;font:700 18px "Albert Sans",sans-serif;margin-bottom:6px}
+.more span{font-size:14px;color:var(--mute)}
+.course{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.course span{font-size:13px;padding:4px 10px;background:var(--panel);border-radius:999px}
+.also b{color:var(--ink)}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.job{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job time{font:700 16px "Albert Sans",sans-serif;white-space:nowrap}
+.job h3{font-size:20px}
+.job .org{color:var(--mute);margin:4px 0 10px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:4px 0}
+.side h3{margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:16px}
+.card p+p{color:var(--mute);font-size:15px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{margin-top:16px;max-width:32em;opacity:.85}
+.clist{display:grid;gap:0}
+.clist div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.clist span{opacity:.7}
+.clist a,.clist b{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-top:22px;border-color:var(--bg);color:var(--bg)}
+.copy.solid{background:var(--bg);color:var(--ink)}
+.contact{background:#0f2a3b;color:#e4f2fb}
+footer{background:#0f2a3b;color:#e4f2fb}
+footer{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+footer{padding:0 max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:.75;padding:20px 0}
+@media(max-width:900px){.bring{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.proj,.xp,.contact .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .art{order:0}.fig{min-height:340px}.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bring{grid-template-columns:minmax(0,1fr)}.photo{width:min(100%,300px)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{grid-template-columns:7em minmax(0,1fr) 5em}.job{grid-template-columns:minmax(0,1fr);gap:6px}.proj dl{grid-template-columns:minmax(0,1fr);gap:2px}.proj dd{margin-bottom:8px}nav .links{gap:4px 14px}nav .links a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.photo img{animation:rise .8s cubic-bezier(.2,.8,.3,1) both}@keyframes rise{from{transform:translate(18px,18px);box-shadow:0 0 0 var(--steel)}}}
+</style>
 </head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Esether.</a>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</div></nav>
 
-<body style="font-family: Alata, sans-serif;">
-    <div class="main_container">
-        <div class="banner bg1 color4">
-            <div class="nav_area">
-                <div class="logo_area">
-                    <h4 id="logo_word">Esether.</h4>
-                </div>
-                <div class="links_area">
-                    <ul class="nav_list">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="portfolio.html">Portfolio</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="button_area">
-                    <a href="contact.html"><button class="btn btn-primary lets_talk_button bg4 color1" type="button">Let's
-                        Talk&nbsp; &nbsp; &nbsp;<i class="fas fa-arrow-right" style="font-size: 14px;"></i></button></a>
-                </div>
-            </div>
-            <div class="banner_words_area">
-                <h1 class="banner_h1">ESETHER.</h1>
-                <p class="banner_p">Web Developer</p>
-                <p class="banner_p">Digital Marketing Trainee</p>
-            </div>
-        </div>
-        <div class="about_me_area bg4">
-            <div class="about_me_story">
-                <h1 class="about_me_heading color1">About</h1>
-                <p class="about_me_paragraph color2">Hello there! I am Kobumanzi Esether, a passionate and ambitious junior software 
-                    developer eager to make their mark in the dynamic world of technology. Armed with a solid foundation in computer 
-                    science principles, I have recently transitioned from academia to the professional realm, ready to apply theoretical 
-                    knowledge to real-world projects.</p>
-            </div>
-            <div class="about_me_pic"><img class="about_me_photo" width="430" height="430" src="assets/img/esse.jpeg">
-            </div>
-        </div>
-        <div class="expertise bg3">
-            <div class="expertise_heading">
-                <h1 class="expertise_h1 color1">My Expertise</h1>
-            </div>
-            <div class="expertise_card_area">
-                <div class="my_card bg1"><i class="far fa-image card_icon color3"></i>
-                    <h3 class="card_heading color4">Front-end Design</h3>
-                    <p class="card_paragraph color3">Seamlessly blending creativity and technical 
-                        proficiency to craft visually compelling and user-friendly interfaces.</p>
-                </div>
-                <div class="my_card bg1"><i class="far fa-lightbulb card_icon color3"></i>
-                    <h3 class="card_heading color4">Idea Development</h3>
-                    <p class="card_paragraph color3">I foster innovation through creative 
-                        ideation, strategic planning, and a collaborative approach, transforming concepts into viable and 
-                        impactful solutions.</p>
-                </div>
-                <div class="my_card bg1"><i class="far fa-edit card_icon color3"></i>
-                    <h3 class="card_heading color4">System Design</h3>
-                    <p class="card_paragraph color3"> Architect scalable and efficient solutions by integrating cutting-edge technologies 
-                        and adhering to best practices for optimal performance and maintainability.</p>
-                </div>
-                <div class="my_card bg1"><i class="far fa-check-square card_icon color3"></i>
-                    <h3 class="card_heading color4">System Testing</h3>
-                    <p class="card_paragraph color3">Evaluation of a software system's functionality, performance, and reliability 
-                        as a whole, ensuring that all integrated components work seamlessly together to meet specified requirements.</p>
-                </div>
-            </div>
-        </div>
-        <div class="my_footer bg1">
-            <div class="footer_slice">
-                <h3 class="footer_logo color4">Esether.</h3>
-                <p class="footer_words color3">I am fueled by the desire to create meaningful and impactful solutions. 
-                    Whether it's building user-friendly interfaces, optimizing database performance, or solving complex algorithms, 
-                    I find joy in overcoming challenges and delivering high-quality software.</p>
-            </div>
-            <div class="footer_slice">
-                <h3 class="footer_logo color4">Quick links</h3>
-                <ul class="quick_links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="portfolio.html">Portfolio</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer_slice">
-                <h3 class="footer_logo color4">Contact</h3>
-                <p class="color4"><i class="fas fa-phone contact_icon"></i>+256 779241410</p>
-                <p class="color4"><i class="fab fa-whatsapp contact_icon"></i>+256 726095105</p>
-                <p class="color4"><i class="far fa-envelope contact_icon"></i>kobesether@gmail.com</p>
-                <p class="color4"><i class="fas fa-globe contact_icon"></i>www.kobumanzi.com</p>
-                <p class="color4"><i class="fas fa-map-marker-alt contact_icon"></i>Kireka, Kampala</p>
-                <p class="social_icons color4"><a href="https://x.com/esether256?s=11&t=b17j0c01_5byKtgn32GflA"><i class="fab fa-twitter one_social_icon bg2"
-                    style="font-size: 20px;"></i></a>
-                    <a href="https://github.com/Esether-Manzi/Esether-Manzi"><i class="fab fa-github one_social_icon bg2"
-                    style="font-size: 20px;"></i></a>
-                    <a href="https://www.linkedin.com/in/esether-kobumanzi-a8357a276?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><i
-                    class="fab fa-linkedin-in one_social_icon bg2" style="font-size: 20px;"></i></a>
-                    <a href="#"><i class="fab fa-youtube one_social_icon bg2" style="font-size: 20px;"></i></a></p>
-            </div>
-        </div>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="avail"><i></i>Open to software developer and IT officer roles</div>
+    <h1>Kobumanzi Esether</h1>
+    <p class="role">Full-stack developer and IT support specialist</p>
+    <p class="bio">Computer Science graduate who designs, builds and deploys complete web systems: Python and Django, PHP and Laravel, MySQL and PostgreSQL, on Ubuntu servers. I've also kept offices running as an IT intern, and I like work where software meets real people, from Ugandan farmers to safari travellers.</p>
+    <div class="cta">
+      <a class="btn solid" href="#work">See my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/esether-kobumanzi-a8357a276">LinkedIn profile</a>
     </div>
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-</body>
+    <div class="facts">
+      <div><b>4.33</b><span>CGPA out of 5.0, Second Class Upper</span></div>
+      <div><b>3</b><span>internships in IT and web development</span></div>
+      <div><b>97.5%</b><span>test accuracy of my final-year crop model</span></div>
+    </div>
+  </div>
+  <figure class="photo"><img src="assets/img/esse.jpeg" alt="Portrait of Kobumanzi Esether" width="718" height="718">
+    <figcaption><span>Kireka, Kampala</span><a href="https://www.linkedin.com/in/esether-kobumanzi-a8357a276">LinkedIn</a><a href="https://github.com/Esether-Manzi">GitHub</a><a href="https://x.com/esether256">X</a></figcaption></figure>
+</div></header>
 
+<section class="band" id="about"><div class="wrap">
+  <div class="sec-head"><h2>What I bring</h2><p>The four strengths from my first portfolio, now with the work that proves them.</p></div>
+  <div class="bring">
+    <div><h3>System design</h3><p>Designed the CropAI database and the Henjo Safaris API and admin, from data model to deployment on Ubuntu Server.</p></div>
+    <div><h3>Front-end design</h3><p>Clean, responsive interfaces in Bootstrap, Next.js and React Native, including Nourish's light and dark themes.</p></div>
+    <div><h3>System testing</h3><p>Django test suites for CropAI, a model chosen by 10-fold cross-validation, and SQL tests for the job queue.</p></div>
+    <div><h3>Idea to working product</h3><p>Turned real needs, farmers choosing crops and families cooking safely, into finished, documented apps.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-head"><h2>Selected work</h2><p>Four projects, each with the problem, what I built and what it does. All code is on GitHub.</p></div>
+  <div class="projects" id="projects"></div>
+  <div class="more" id="more"></div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <div class="sec-head"><h2>Skills</h2><p>Each group names the projects or jobs where I used it.</p></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="also"><b>Also:</b> Git and GitHub, Docker, problem solving, attention to detail, fast learner. Certificates on Kaggle (Data Visualization) and Simplilearn SkillUp (Introduction to Applied Data Science with Python).</p>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="sec-head"><h2>Experience</h2><p>Most recent first.</p></div>
+  <div class="xp">
+    <div id="jobs"></div>
+    <div class="side">
+      <h3>Education</h3>
+      <div class="card">
+        <p><b>BSc Computer Science</b>, Second Class Upper Division</p>
+        <p>Universal Technology and Management University (UTAMU), Kampala · 2023 to 2026 · CGPA 4.33 / 5.0 · Graduated 20 November 2026</p>
+        <div class="course"><span>Database Management Systems</span><span>Data Warehousing</span><span>Artificial Intelligence</span><span>Systems Administration</span><span>Mobile Applications Programming</span><span>Software Construction</span><span>Data Science practicum</span></div>
+      </div>
+      <div class="card"><p><b>Uganda Advanced Certificate of Education</b></p><p>Mbarara Modern Secondary School · 2013 to 2014 · Economics, Mathematics, Subsidiary Computer</p></div>
+      <div class="card"><p><b>Uganda Certificate of Education, Division I</b></p><p>Kashaka Girls' Secondary School · 2009 to 2012</p></div>
+      <h3 style="margin-top:28px">Languages</h3>
+      <div class="card"><p><b>English</b> · <b>Runyankole</b> · <b>Luganda</b></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's work together.</h2>
+    <p>I'm looking for a team where I can build and support systems people rely on. Email is the quickest way to reach me. References are available on request.</p>
+    <button class="btn copy solid" id="copyBtn" type="button">Copy email address</button>
+  </div>
+  <div class="clist">
+    <div><span>Email</span><b id="email">esether256@gmail.com</b></div>
+    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/esether-kobumanzi-a8357a276">linkedin.com/in/esether-kobumanzi</a></div>
+    <div><span>GitHub</span><a href="https://github.com/Esether-Manzi">github.com/Esether-Manzi</a></div>
+    <div><span>X</span><a href="https://x.com/esether256">@esether256</a></div>
+    <div><span>Location</span><b>Kireka, Kampala, Uganda</b></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Kobumanzi Esether</span><span>Built by hand, no template.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh='https://github.com/Esether-Manzi/';
+
+const projects=[
+ {kind:'Final-year project · Machine learning web app',name:'CropAI, crop recommendations for Ugandan farmers',art:'field',
+  problem:'Smallholder farmers need to know which crops suit their soil and climate, and how to keep the soil healthy across seasons.',
+  built:'A Django web app. Farmers log farms and soil tests and get the top 5 crops with a confidence score and a "why this crop" breakdown. It also plans 4-season rotations, has growing guides for 38 crops and an AI farming assistant built on Gemini. I built the system, designed the MySQL database and deployed it on an Ubuntu Server 24 web server.',
+  result:'I compared 8 models. The deployed Gaussian Naive Bayes model reaches 97.5% test accuracy (96.7% in 10-fold cross-validation) on 3,800 records.',
+  tags:['Python','Django','MySQL','scikit-learn','Bootstrap','Ubuntu Server'],code:gh+'crop_recommendation_system'},
+ {kind:'Internship · Henjo African Safaris',name:'Henjo African Safaris website rebuild',art:'hills',
+  problem:"A Ugandan safari operator's advertising site needed a redesign and a modern, manageable rebuild.",
+  built:'A two-app system: a Laravel 13 REST API with a Filament admin panel for safaris, destinations, bookings, blog and site content, and a Next.js 16 public site that reads from the API.',
+  result:'Staff edit tours and pages from the admin panel, and the public site and the API are deployed separately.',
+  tags:['Laravel','Filament','Next.js','MySQL','REST API'],code:gh+'HenjoSafari'},
+ {kind:'Personal project · Mobile app',name:'Nourish, a recipe app with health insights',art:'plates',
+  problem:'Recipe apps list ingredients but say nothing about who should be careful with a dish, or how to cook it with everyday market food.',
+  built:'A cross-platform app that checks every recipe against a health guide I wrote. It shows benefits, allergens and warnings for children, pregnancy and common conditions, and suggests low-cost swaps.',
+  result:'It has 62 offline recipes, including 12 Ugandan home-style dishes, food from 68 countries, a 7-day meal plan for children and a hands-free cooking mode.',
+  tags:['React Native','Expo','TypeScript','SQLite'],code:gh+'nourish-recipe-app'},
+ {kind:'Database project',name:'PostgreSQL job queue',art:'grid',
+  problem:'Background jobs must be shared between several workers without two workers taking the same job.',
+  built:'A job queue written entirely in PostgreSQL. It has pending, processing and completed states, picks jobs by priority, and claims each job atomically with FOR UPDATE SKIP LOCKED.',
+  result:'Several workers can claim different jobs at the same time without waiting on each other. A recorded demo walks through it.',
+  tags:['PostgreSQL','SQL','Concurrency'],code:gh+'job-queue-system',video:'https://youtu.be/jk7h19NJAxM'}
+];
+
+const more=[
+ ['E-commerce customer behaviour data warehouse','A central store of how customers interact with a business. PostgreSQL, Metabase.','E-Commer-Customer-Behavior-data-warehourse'],
+ ['Bank teller resource scheduler','A team of 3 built this. It assigns tellers with Round Robin, Priority and Shortest Job Next scheduling. PHP 8.2, MySQL, Docker.','resource-scheduler'],
+ ['Activity planner','An Android app for scheduling tasks. Kotlin.','activity_planner_mobile_app']
+];
+
+const skills=[
+ {g:'Web development',t:['Python','Django','PHP','Laravel','Next.js','Bootstrap','HTML & CSS','REST APIs'],u:'Used in CropAI, the Henjo Safaris rebuild and the resource scheduler.'},
+ {g:'Databases',t:['MySQL','PostgreSQL','Database design','Data warehousing','Metabase'],u:'Used in CropAI, the PostgreSQL job queue and the data warehouse. A in Database Management Systems and Data Warehousing.'},
+ {g:'Systems, networking & IT support',t:['Ubuntu Server','Windows support','Basic network configuration','Troubleshooting','Deployment'],u:'IT internships at MakeBit Electronics and UAHEB. Deployed CropAI on Ubuntu Server 24.'},
+ {g:'Data, ML & mobile',t:['scikit-learn','pandas','Excel','Data entry & management','React Native','TypeScript','Kotlin'],u:'Used in the CropAI model, three years of data work at UAHEB, and the Nourish and activity planner apps.'}
+];
+
+const jobs=[
+ {t:'Jun to Aug 2026',role:'Web developer intern (remote)',org:'Henjo African Safaris',pts:['Took part in redesigning and rebuilding the company website with Laravel, Next.js and MySQL.']},
+ {t:'May to Aug 2025',role:'IT intern',org:'MakeBit Electronics',pts:['Supported systems design and development tasks.','Troubleshot problems and gave IT support to staff and clients.']},
+ {t:'May to Aug 2024',role:'IT intern',org:'Uganda Allied Health Examinations Board (UAHEB)',pts:['Carried out basic networking tasks and troubleshooting.','Handled data entry and data management, and gave IT support.']},
+ {t:'2021 to 2024',role:'Data clerk',org:'Uganda Allied Health Examinations Board (UAHEB)',pts:['Handled data entry, data management and data analysis in Microsoft Excel.']}
+];
+
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function art(type,i){
+  const r=rnd(7+i*131),W=400,H=300;let g='';
+  if(type==='field'){g+=`<circle cx="310" cy="70" r="34" fill="var(--hi)" stroke="currentColor" stroke-width="3"/>`;for(let k=0;k<12;k++){const y=120+k*15;let d=`M0 ${y}`;for(let x=0;x<=W;x+=20)d+=` L${x} ${(y+Math.sin(x/60+k*.35)*(6+k)).toFixed(1)}`;g+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${k%3?1.2:3}" opacity="${k%3?.55:1}"/>`}for(let k=0;k<9;k++){const x=40+k*40,y=112+Math.sin(x/60)*6;g+=`<path d="M${x} ${y} v-26 M${x} ${y-14} q-12 -4 -14 -16 M${x} ${y-20} q12 -4 14 -16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`}}
+  if(type==='hills'){g+=`<circle cx="100" cy="90" r="40" fill="var(--hi)" stroke="currentColor" stroke-width="3"/>`;for(let k=0;k<4;k++){const y=150+k*36;let d=`M0 ${H} L0 ${y}`;for(let x=0;x<=W;x+=10)d+=` L${x} ${(y-Math.sin(x/(70+k*20)+k*1.7)*(26-k*4)).toFixed(1)}`;d+=` L${W} ${H} Z`;g+=`<path d="${d}" fill="${k===3?'currentColor':'var(--panel)'}" stroke="currentColor" stroke-width="2.4"/>`}g+=`<path d="M290 205 v-50 M290 160 q-30 -12 -42 4 M290 160 q30 -12 42 4 M290 168 q-22 -2 -30 14 M290 168 q22 -2 30 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`}
+  if(type==='plates'){for(let k=0;k<3;k++){const cx=100+k*100,cy=150+(k%2?-30:30);g+=`<circle cx="${cx}" cy="${cy}" r="62" fill="var(--panel)" stroke="currentColor" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>`;for(let j=0;j<5;j++){const a=r()*6.28,rr=r()*26;g+=`<circle cx="${(cx+Math.cos(a)*rr).toFixed(1)}" cy="${(cy+Math.sin(a)*rr).toFixed(1)}" r="${(5+r()*6).toFixed(1)}" fill="${j===0?'var(--hi)':'currentColor'}" stroke="currentColor" stroke-width="1.5"/>`}}}
+  if(type==='grid'){const n=12,c=W/n;for(let x=0;x<n;x++)for(let y=0;y<9;y++){const v=r();g+= v>.72?`<rect x="${x*c+5}" y="${y*c+4}" width="${c-10}" height="${c-10}" rx="3" fill="${v>.92?'var(--hi)':'currentColor'}" stroke="currentColor" stroke-width="2"/>`:`<circle cx="${x*c+c/2}" cy="${y*c+c/2}" r="2.2" fill="currentColor" opacity=".5"/>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+
+document.getElementById('projects').innerHTML=projects.map((p,i)=>`
+ <article class="proj">
+  <div class="art">${art(p.art,i)}</div>
+  <div>
+   <div class="kind">${esc(p.kind)}</div>
+   <h3>${esc(p.name)}</h3>
+   <dl><dt>Problem</dt><dd>${esc(p.problem)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>Result</dt><dd>${esc(p.result)}</dd></dl>
+   <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   <div class="links2">${p.code?`<a href="${esc(p.code)}">Source code ↗</a>`:''}${p.video?`<a href="${esc(p.video)}">Demo video ↗</a>`:''}</div>
+  </div>
+ </article>`).join('');
+
+document.getElementById('more').innerHTML=more.map(([n,d,r])=>`<a href="${esc(gh+r)}"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('');
+
+document.getElementById('sgrid').innerHTML=skills.map(s=>`
+ <div class="sgroup"><h3>${esc(s.g)}</h3><div class="tags">${s.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(s.u)}</p></div>`).join('');
+
+document.getElementById('jobs').innerHTML=jobs.map(j=>`
+ <div class="job"><time>${esc(j.t)}</time><div><h3>${esc(j.role)}</h3><p class="org">${esc(j.org)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('');
+
+
+const btn=document.getElementById('copyBtn');
+btn.addEventListener('click',async()=>{
+  const v=document.getElementById('email').textContent;
+  try{await navigator.clipboard.writeText(v);btn.textContent='Copied: '+v}catch(e){btn.textContent=v}
+  setTimeout(()=>btn.textContent='Copy email address',2600);
+});
+}
+</script>
+</body>
 </html>
